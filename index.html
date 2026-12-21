@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lytic vs lysogenic practice</title>
+<meta name="claude:search" content="Interactive practice page on the bacteriophage lytic and lysogenic cycles for microbiology students. Step through an animated diagram of each cycle, put the steps in order, sort short sentences into lytic, lysogenic or both, and answer six easy questions with instant feedback. Looks like a bright science worksheet with a drawn bacterium and phages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1720);--ink:light-dark(#14213d,#e8eef6);--soft:light-dark(#5a6478,#9fb0c4);
+--panel:light-dark(#f1f5fa,#172231);--line:light-dark(#d5dde8,#2a3a4f);
+--lyt:light-dark(#d9431e,#ff7a55);--lys:light-dark(#1f6fb2,#5fb0f0);--both:light-dark(#6b5a12,#e0c95a);
+--ok:light-dark(#0f7a43,#4fd18b);--bad:light-dark(#c0262d,#ff6b72);
+--cell:light-dark(#e3f3e4,#1d3a28);--cellEdge:light-dark(#3d8b4f,#6cc483);--dna:light-dark(#2d3a4f,#c9d6e6)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;margin:0 0 8px}
+h2{font-size:clamp(22px,3vw,30px);line-height:1.1;margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--soft);max-width:62ch}
+header.band{background:var(--ink);color:var(--bg)}
+header .lead{color:inherit;opacity:.8}
+nav{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+nav a{color:var(--bg);border:1.5px solid currentColor;border-radius:99px;padding:6px 14px;text-decoration:none;font-size:15px}
+.alt{background:var(--panel)}
+button{font:inherit;min-height:44px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 16px;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--lys);outline-offset:2px}
+button:disabled{opacity:.5;cursor:default}
+.seg{display:inline-flex;border:1.5px solid var(--line);border-radius:12px;overflow:hidden}
+.seg button{border:0;border-radius:0;min-width:120px}
+.seg button[aria-pressed=true].l{background:var(--lyt);color:#fff}
+.seg button[aria-pressed=true].g{background:var(--lys);color:#fff}
+.viz{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center;margin-top:18px}
+@media(max-width:760px){.viz{grid-template-columns:minmax(0,1fr)}}
+svg{width:100%;height:auto;display:block;background:var(--panel);border-radius:16px}
+.steps{display:flex;gap:6px;margin:12px 0}
+.steps span{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.steps span.on{background:var(--c)}
+.cap b{display:block;font-size:22px;color:var(--c);margin-bottom:4px}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;margin-top:14px}
+.cards button{text-align:left;min-height:64px;font-weight:600}
+.cards button.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.cards button.no{animation:shake .35s}
+@keyframes shake{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.msg{min-height:26px;margin-top:10px;font-weight:600}
+.msg.ok{color:var(--ok)}.msg.bad{color:var(--bad)}
+.sort{display:grid;gap:10px;margin-top:14px}
+.st{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--bg);border:1.5px solid var(--line);border-radius:12px;padding:10px 12px}
+@media(max-width:600px){.st{grid-template-columns:minmax(0,1fr)}}
+.st .opts{display:flex;gap:6px;flex-wrap:wrap}
+.st .opts button{padding:6px 12px;font-size:15px}
+.st.right{border-color:var(--ok)}.st.wrong{border-color:var(--bad)}
+.st small{display:block;color:var(--soft);font-size:14px}
+.opts button.pick-L{background:var(--lyt);color:#fff;border-color:var(--lyt)}
+.opts button.pick-G{background:var(--lys);color:#fff;border-color:var(--lys)}
+.opts button.pick-B{background:var(--both);color:#fff;border-color:var(--both)}
+.q{background:var(--panel);border-radius:14px;padding:16px;margin-top:12px}
+.q p{font-weight:600}
+.q .opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:8px}
+.q .opts button{text-align:left}
+.q button.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.q button.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.q .why{margin:10px 0 0;color:var(--soft);font-weight:400}
+.score{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.score div{flex:1 1 180px;background:var(--bg);border:1.5px solid var(--line);border-radius:14px;padding:14px}
+.score b{display:block;font-size:34px;line-height:1.1}
+footer{color:var(--soft);font-size:14px}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>Lytic vs lysogenic cycle</h1>
+  <p class="lead">Chapter 3: Virus. Watch how a bacteriophage infects a bacterium, then test yourself in three short activities.</p>
+  <nav><a href="#watch">1. Watch</a><a href="#order">2. Order the steps</a><a href="#sort">3. Lytic or lysogenic?</a><a href="#quiz">4. Quick quiz</a><a href="#result">My score</a></nav>
+ </div>
+</header>
+
+<section class="band" id="watch">
+ <div class="wrap">
+  <h2>Watch the cycle</h2>
+  <p class="lead">Choose a cycle, then press Next to see each step.</p>
+  <div class="seg" role="group" aria-label="Choose cycle">
+   <button id="vL" class="l" aria-pressed="true">Lytic</button>
+   <button id="vG" class="g" aria-pressed="false">Lysogenic</button>
+  </div>
+  <div class="viz">
+   <div id="pic"></div>
+   <div>
+    <div class="steps" id="bar"></div>
+    <div class="cap" id="cap"></div>
+    <div class="row"><button id="prev">Previous</button><button id="next">Next</button></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<section class="band alt" id="order">
+ <div class="wrap">
+  <h2>Put the steps in order</h2>
+  <p class="lead">Tap the steps from first to last.</p>
+  <div class="seg" role="group" aria-label="Choose cycle to order">
+   <button id="oL" class="l" aria-pressed="true">Lytic</button>
+   <button id="oG" class="g" aria-pressed="false">Lysogenic</button>
+  </div>
+  <div class="cards" id="cards"></div>
+  <div class="msg" id="omsg"></div>
+  <div class="row"><button id="oreset">Try again</button></div>
+ </div>
+</section>
+
+<section class="band" id="sort">
+ <div class="wrap">
+  <h2>Lytic, lysogenic or both?</h2>
+  <p class="lead">Read each sentence and tap Lytic, Lysogenic or Both.</p>
+  <div class="sort" id="slist"></div>
+  <div class="row"><button id="sreset">Start again</button></div>
+ </div>
+</section>
+
+<section class="band alt" id="quiz">
+ <div class="wrap">
+  <h2>Quick quiz</h2>
+  <p class="lead">Six easy questions. You can do it!</p>
+  <div id="qlist"></div>
+  <div class="row"><button id="qreset">Start again</button></div>
+ </div>
+</section>
+
+<section class="band" id="result">
+ <div class="wrap">
+  <h2>My score</h2>
+  <p class="lead" id="cheer">Finish the activities to see your score.</p><p class="lead">Take a screenshot of this when you finish.</p>
+  <div class="score">
+   <div>Order the steps<b id="r1">0 / 2</b></div>
+   <div>Lytic or lysogenic?<b id="r2">0 / 8</b></div>
+   <div>Quick quiz<b id="r3">0 / 6</b></div>
+  </div>
+  <footer><p style="margin-top:18px">DYB30083 Microbiology · Chapter 3 Virus</p></footer>
+ </div>
+</section>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+
+/* ---------- drawing ---------- */
+const phage = (x, y, s = 1, r = 0, empty = false) => `<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})">
+ <polygon points="0,-46 13,-38 13,-22 0,-14 -13,-22 -13,-38" fill="${empty ? 'none' : 'var(--lyt)'}" stroke="var(--ink)" stroke-width="2.5"/>
+ <rect x="-4" y="-14" width="8" height="22" fill="var(--bg)" stroke="var(--ink)" stroke-width="2.5"/>
+ <path d="M-4 8 L-16 20 M4 8 L16 20 M-2 8 L-8 22 M2 8 L8 22" stroke="var(--ink)" stroke-width="2.5" fill="none"/></g>`;
+const cell = (x, y, w, h, burst) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h / 2}" fill="var(--cell)" stroke="var(--cellEdge)" stroke-width="5" ${burst ? 'stroke-dasharray="40 26" opacity=".7"' : ''}/>`;
+const chrom = (cx, cy, rx, ry, broken) => `<ellipse cx="${cx}" cy="${cy}" rx="${rx}" ry="${ry}" fill="none" stroke="var(--dna)" stroke-width="4" ${broken ? 'stroke-dasharray="10 14"' : ''}/>`;
+const vdna = (x, y, s = 1) => `<path transform="translate(${x} ${y}) scale(${s})" d="M0 0 q8 -8 16 0 t16 0 t16 0" fill="none" stroke="var(--lyt)" stroke-width="5" stroke-linecap="round"/>`;
+const label = (x, y, t, c = 'var(--ink)') => `<text x="${x}" y="${y}" fill="${c}" font-size="17" font-weight="600" text-anchor="middle">${t}</text>`;
+const svg = inner => `<svg viewBox="0 0 600 360" role="img">${inner}</svg>`;
+
+const base = (s) => cell(140, 130, 320, 170) + chrom(300, 215, 90, 40, s);
+const S = {
+ attach: () => base() + phage(300, 112) + label(300, 330, 'Bacterium') + label(390, 220, 'bacterial DNA'),
+ inject: () => base() + phage(300, 112, 1, 0, true) + `<path d="M300 132 C 290 150, 312 165, 298 185" stroke="var(--lyt)" stroke-width="5" fill="none" stroke-linecap="round"/>` + label(430, 100, 'empty capsid stays outside'),
+ bio: () => base(true) + vdna(180, 170) + vdna(360, 260) + vdna(200, 250) + vdna(370, 165) +
+   `<polygon points="270,170 280,164 290,170 290,182 280,188 270,182" fill="var(--lyt)" stroke="var(--ink)" stroke-width="2"/>
+    <polygon points="320,250 330,244 340,250 340,262 330,268 320,262" fill="var(--lyt)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="240" y="245" width="6" height="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+    <rect x="330" y="190" width="6" height="18" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>` +
+   label(300, 330, 'host DNA broken down · new viral DNA and proteins made'),
+ mature: () => base(true) + [[200, 200], [250, 270], [300, 205], [350, 272], [400, 205]].map(([x, y]) => phage(x, y, .6)).join('') + label(300, 330, 'new phages are assembled'),
+ burst: () => cell(140, 130, 320, 170, true) + [[120, 110, -30], [210, 80, -10], [300, 70, 0], [400, 85, 15], [480, 120, 35], [110, 300, -140], [500, 300, 140], [300, 330, 180]].map(([x, y, r]) => phage(x, y, .6, r)).join('') + label(300, 220, 'cell bursts (lysis)', 'var(--lyt)'),
+ integ: () => cell(140, 130, 320, 170) + chrom(300, 215, 90, 40) + `<path d="M222 194 A 90 40 0 0 1 300 175" stroke="var(--lyt)" stroke-width="7" fill="none" stroke-linecap="round"/>` + label(250, 160, 'prophage', 'var(--lyt)') + label(300, 330, 'viral DNA joins the bacterial DNA'),
+ divide: () => [cell(40, 140, 250, 140), cell(310, 140, 250, 140), chrom(165, 210, 70, 32), chrom(435, 210, 70, 32),
+   `<path d="M103 196 A 70 32 0 0 1 165 178" stroke="var(--lyt)" stroke-width="7" fill="none" stroke-linecap="round"/>`,
+   `<path d="M373 196 A 70 32 0 0 1 435 178" stroke="var(--lyt)" stroke-width="7" fill="none" stroke-linecap="round"/>`].join('') + label(300, 330, 'prophage is copied each time the cell divides') + label(300, 110, 'cell stays alive'),
+ induce: () => cell(140, 130, 320, 170) + chrom(300, 215, 90, 40) + `<path d="M290 160 q8 -8 16 0 t16 0 t16 0" fill="none" stroke="var(--lyt)" stroke-width="6" stroke-linecap="round"/>
+   <path d="M90 40 l20 30 h-12 l18 30" stroke="var(--lys)" stroke-width="5" fill="none"/><path d="M60 70 l20 30 h-12 l18 30" stroke="var(--lys)" stroke-width="5" fill="none"/>` +
+   label(95, 30, 'UV light / chemicals', 'var(--lys)') + label(330, 145, 'prophage leaves', 'var(--lyt)') + label(300, 330, '→ enters the lytic cycle')
+};
+const CYC = {
+ L: { c: 'var(--lyt)', steps: [
+  ['Attachment', 'The phage attaches its tail to receptors on the bacterial cell wall.', 'attach'],
+  ['Penetration', 'The phage injects its DNA into the bacterium. The empty capsid stays outside.', 'inject'],
+  ['Biosynthesis', 'The host DNA is broken down. The bacterium is forced to make viral DNA and viral proteins.', 'bio'],
+  ['Maturation', 'Viral DNA and proteins are put together to make new phages.', 'mature'],
+  ['Release', 'The cell bursts (lysis) and many new phages are released. The host cell dies.', 'burst']] },
+ G: { c: 'var(--lys)', steps: [
+  ['Attachment', 'The phage attaches to the bacterial cell wall, like in the lytic cycle.', 'attach'],
+  ['Penetration', 'The phage injects its DNA into the bacterium.', 'inject'],
+  ['Integration', 'The viral DNA joins the bacterial DNA. It is now called a prophage.', 'integ'],
+  ['Cell division', 'The bacterium stays alive. Every time it divides, the prophage is copied too.', 'divide'],
+  ['Induction', 'UV light or chemicals can make the prophage leave the bacterial DNA. The phage then enters the lytic cycle.', 'induce']] }
+};
+
+let state = { v: 'L', i: 0 };
+function showViz() {
+ const cy = CYC[state.v], st = cy.steps[state.i];
+ $('pic').innerHTML = svg(S[st[2]]());
+ $('bar').style.setProperty('--c', cy.c);
+ $('bar').innerHTML = cy.steps.map((_, k) => `<span class="${k <= state.i ? 'on' : ''}"></span>`).join('');
+ $('cap').style.setProperty('--c', cy.c);
+ $('cap').innerHTML = `<b>Step ${state.i + 1}: ${st[0]}</b><p>${st[1]}</p>`;
+ $('prev').disabled = state.i === 0;
+ $('next').disabled = state.i === cy.steps.length - 1;
+ $('vL').setAttribute('aria-pressed', state.v === 'L');
+ $('vG').setAttribute('aria-pressed', state.v === 'G');
+}
+$('vL').onclick = () => { state.v = 'L'; state.i = 0; showViz(); };
+$('vG').onclick = () => { state.v = 'G'; state.i = 0; showViz(); };
+$('prev').onclick = () => { state.i--; showViz(); };
+$('next').onclick = () => { state.i++; showViz(); };
+
+/* ---------- order ---------- */
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let ord = { v: 'L', next: 0, deck: [], solved: { L: false, G: false } };
+function newOrder() { ord.next = 0; ord.deck = shuffle(CYC[ord.v].steps.map((s, k) => k)); drawOrder(''); }
+function drawOrder(msg, cls = '') {
+ $('oL').setAttribute('aria-pressed', ord.v === 'L');
+ $('oG').setAttribute('aria-pressed', ord.v === 'G');
+ $('cards').innerHTML = ord.deck.map(k => {
+  const done = k < ord.next;
+  return `<button data-k="${k}" class="${done ? 'done' : ''}" ${done ? 'disabled' : ''}>${done ? (k + 1) + '. ' : ''}${CYC[ord.v].steps[k][0]}</button>`;
+ }).join('');
+ $('omsg').textContent = msg; $('omsg').className = 'msg ' + cls;
+}
+$('cards').onclick = e => {
+ const b = e.target.closest('button'); if (!b || b.disabled) return;
+ const k = +b.dataset.k;
+ if (k === ord.next) {
+  ord.next++;
+  if (ord.next === ord.deck.length) { ord.solved[ord.v] = true; drawOrder('Well done! All steps are in the right order.', 'ok'); score(); }
+  else drawOrder('Correct! What comes next?', 'ok');
+ } else {
+  b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');
+  $('omsg').textContent = 'Not yet. Think: what must happen before "' + CYC[ord.v].steps[k][0] + '"?';
+  $('omsg').className = 'msg bad';
+ }
+};
+$('oL').onclick = () => { ord.v = 'L'; newOrder(); };
+$('oG').onclick = () => { ord.v = 'G'; newOrder(); };
+$('oreset').onclick = newOrder;
+
+/* ---------- sort ---------- */
+const NAME = { L: 'Lytic', G: 'Lysogenic', B: 'Both' };
+const STM = [
+ ['The cell bursts.', 'L', 'The cell bursts at the end of the lytic cycle.'],
+ ['The cell stays alive.', 'G', 'In the lysogenic cycle the bacterium is not killed.'],
+ ['Phage DNA hides inside the bacterial DNA.', 'G', 'This hidden DNA is called a prophage.'],
+ ['The phage sticks to the bacterium.', 'B', 'Both cycles start with attachment.'],
+ ['The phage puts its DNA into the cell.', 'B', 'Both cycles have this step (penetration).'],
+ ['Many new phages come out.', 'L', 'New phages are released when the cell bursts.'],
+ ['Phage DNA is copied when the cell divides.', 'G', 'Each new cell gets a copy of the prophage.'],
+ ['New phages are built inside the cell.', 'L', 'The lytic cycle makes new phages quickly.']
+];
+let srt = [];
+function newSort() { srt = shuffle(STM.map((_, k) => k)).map(k => ({ k, pick: null })); drawSort(); score(); }
+function drawSort() {
+ $('slist').innerHTML = srt.map((s, n) => {
+  const [t, a, why] = STM[s.k], done = s.pick !== null, ok = s.pick === a;
+  return `<div class="st ${done ? (ok ? 'right' : 'wrong') : ''}"><div>${t}${done ? `<small>${ok ? '✓ ' + YES[n % 4] + ' ' : '✗ Almost! It is ' + NAME[a] + '. '}${why}</small>` : ''}</div>
+  <div class="opts">${['L', 'G', 'B'].map(o => `<button data-n="${n}" data-o="${o}" class="${s.pick === o ? 'pick-' + o : ''}" ${done ? 'disabled' : ''}>${NAME[o]}</button>`).join('')}</div></div>`;
+ }).join('');
+}
+$('slist').onclick = e => {
+ const b = e.target.closest('button'); if (!b || b.disabled) return;
+ srt[+b.dataset.n].pick = b.dataset.o; drawSort(); score();
+};
+$('sreset').onclick = newSort;
+
+/* ---------- quiz ---------- */
+const QZ = [
+ ['In the lytic cycle, what happens to the bacterium at the end?', ['It bursts', 'It grows bigger', 'It turns into a virus'], 0, 'The new phages burst out of the cell.'],
+ ['What is the first step of both cycles?', ['Release', 'Attachment', 'Cell division'], 1, 'The phage must stick to the bacterium first.'],
+ ['Phage DNA hiding inside the bacterial DNA is called a…', ['Prophage', 'Capsid', 'Spike'], 0, 'Pro-phage = phage DNA waiting inside the cell.'],
+ ['In the lysogenic cycle, the bacterium…', ['dies quickly', 'stays alive and divides', 'becomes a phage'], 1, 'The bacterium lives and copies the prophage each time it divides.'],
+ ['Phage T4 only does the…', ['Lytic cycle', 'Lysogenic cycle'], 0, 'T4 always makes the cell burst.'],
+ ['True or false: UV light can push a prophage into the lytic cycle.', ['True', 'False'], 0, 'UV light or chemicals can wake up the prophage.']
+];
+const YES = ['Great job!', 'Yes, correct!', 'Nice one!', 'Well done!'];
+let qa = [];
+function newQuiz() { qa = QZ.map(() => null); drawQuiz(); score(); }
+function drawQuiz() {
+ $('qlist').innerHTML = QZ.map(([q, o, a, why], n) => `<div class="q"><p>${n + 1}. ${q}</p><div class="opts">${o.map((t, k) => {
+  const c = qa[n] === null ? '' : k === a ? 'right' : k === qa[n] ? 'wrong' : '';
+  return `<button data-n="${n}" data-k="${k}" class="${c}" ${qa[n] !== null ? 'disabled' : ''}>${t}</button>`;
+ }).join('')}</div>${qa[n] !== null ? `<p class="why">${qa[n] === a ? '✓ ' + YES[n % 4] + ' ' : '✗ Almost! The answer is "' + o[a] + '". '}${why}</p>` : ''}</div>`).join('');
+}
+$('qlist').onclick = e => {
+ const b = e.target.closest('button'); if (!b || b.disabled) return;
+ qa[+b.dataset.n] = +b.dataset.k; drawQuiz(); score();
+};
+$('qreset').onclick = newQuiz;
+
+/* ---------- score ---------- */
+function score() {
+ $('r1').textContent = (ord.solved.L + ord.solved.G) + ' / 2';
+ $('r2').textContent = srt.filter(s => s.pick === STM[s.k][1]).length + ' / ' + STM.length;
+ $('r3').textContent = qa.filter((x, n) => x === QZ[n][2]).length + ' / ' + QZ.length;
+ const got = (ord.solved.L + ord.solved.G) + srt.filter(s => s.pick === STM[s.k][1]).length + qa.filter((x, n) => x === QZ[n][2]).length, all = 2 + STM.length + QZ.length;
+ const doneAll = ord.solved.L && ord.solved.G && srt.every(s => s.pick !== null) && qa.every(x => x !== null);
+ $('cheer').textContent = !doneAll ? 'Keep going! ' + got + ' points so far.' : got === all ? 'Perfect score! You are a phage expert!' : got >= all * 0.7 ? 'Great work! You understand the two cycles.' : 'Good try! Watch the cycles again and try once more.';
+}
+
+showViz(); newOrder(); newSort(); newQuiz();
+}
+</script>
+</body>
+</html>
